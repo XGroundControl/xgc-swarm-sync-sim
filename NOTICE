@@ -1,0 +1,19 @@
+Swarm Sync Sim (xgc-swarm-sync-sim)
+
+This repository is derived from upstream swarm_sync_sim:
+  https://github.com/shupx/swarm_sync_sim
+  Upstream commit: 4837b511c3d2bcaa36448e5e5af51335004bafd8
+
+Copyright (c) 2024, Peixuan Shu.
+Licensed under the BSD 3-Clause License (see LICENSE).
+
+All five upstream ROS Noetic simulation packages (sss_sim_env,
+px4_rotor_sim, tello_sim, ugv_sim, and fw_plane_sim) retain their original
+upstream licenses and default visual models. The optional Tello mesh
+selector is a new component, described in THIRD_PARTY_NOTICES.md. Closed-source
+prebuilt binary libBHDynamic.so is excluded and replaced by clean-room
+BSD-3-Clause xgc_fw::OpenFwDynamics.
+
+See THIRD_PARTY_NOTICES.md for the full third-party component, PX4/ECL,
+MAVROS, MAVLink v2, and 3D model asset attributions. Existing licenses and
+upstream attributions remain in effect. No trademark rights are granted.
