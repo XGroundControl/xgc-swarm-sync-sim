@@ -14,4 +14,4 @@ concurrency:
 
 jobs:
   check:
-    uses: XGroundControl/xgc-ci-actions/.github/workflows/reusable-check-ci-bootstrap.yml@c46fcebb4e8e7f3ad95cf43cdb14db2dc2b1fbc5
+    uses: XGroundControl/xgc-ci-actions/.github/workflows/reusable-check-ci-bootstrap.yml@226fbceddc38c4b5fc4c64d5c9fb582a3a92c5d9
