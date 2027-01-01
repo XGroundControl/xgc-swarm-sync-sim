@@ -1,0 +1,48 @@
+schema: xgc2.product.v1
+id: xgc-swarm-sync-sim
+name: xgc swarm sync sim
+version: 1.0.0-3
+kind: ros1-apt
+summary: ROS Noetic package for sss_sim_env, px4_rotor_sim, fw_plane_sim, tello_sim, ugv_sim.
+groups:
+- ros1
+- simulation
+ros:
+  distro: noetic
+  packages:
+  - sss_sim_env
+  - px4_rotor_sim
+  - fw_plane_sim
+  - tello_sim
+  - ugv_sim
+apt:
+  distribution: focal,noble
+  packages:
+  - ros-noetic-xgc-swarm-sync-sim
+  install:
+  - ros-noetic-xgc-swarm-sync-sim
+  depends:
+  - xgc-ros-noetic
+  package_architectures:
+    ros-noetic-xgc-swarm-sync-sim:
+    - amd64
+ownership:
+  paths:
+  - /opt/ros/noetic/share/sss_sim_env
+  - /opt/ros/noetic/share/px4_rotor_sim
+  - /opt/ros/noetic/share/fw_plane_sim
+  - /opt/ros/noetic/share/tello_sim
+  - /opt/ros/noetic/share/ugv_sim
+usage:
+  install: sudo apt install ros-noetic-xgc-swarm-sync-sim
+  smoke_test: rospack find sss_sim_env
+release:
+  ref: main
+  workflow: release.yml
+  ci_workflow: ci.yml
+  repository: XGroundControl/xgc-swarm-sync-sim
+  apt_versions:
+    focal: 1.0.0-3~focal
+    noble: 1.0.0-3~noble
+  dependency_policy:
+    xgc-ros-noetic: rebuild
