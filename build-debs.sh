@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SHLIB_HELPER="$SCRIPT_DIR/.xgc2/scripts/compute-shlibdeps.sh"
 DISTRO=""
 OUT_DIR=""
-VERSION="${PACKAGE_VERSION:-1.0.0-3}"
+VERSION="${PACKAGE_VERSION:-1.0.0-4}"
 JOBS="${JOBS:-2}"
 ARCH="${ARCH:-$(dpkg --print-architecture)}"
 
@@ -23,7 +23,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ "$DISTRO" != "focal" && "$DISTRO" != "noble" ]] || [[ -z "$OUT_DIR" ]]; then
-  echo "Usage: $0 --distro focal|noble --out-dir DIR [--version 1.0.0-3] [--jobs 2]" >&2
+  echo "Usage: $0 --distro focal|noble --out-dir DIR [--version 1.0.0-4] [--jobs 2]" >&2
   exit 2
 fi
 
@@ -84,20 +84,25 @@ DEPENDS="$("$SHLIB_HELPER" --stage "$WORK/stage" --pkg "$PKG_NAME" --extra "$EXT
 echo "[xgc-swarm-sync-sim] Computed Depends: $DEPENDS"
 
 DOC_DIR="$WORK/stage/usr/share/doc/${PKG_NAME}"
-mkdir -p "$DOC_DIR/LICENSES" "$WORK/stage/DEBIAN"
+install -d -m 0755 "$DOC_DIR" "$DOC_DIR/LICENSES" "$WORK/stage/DEBIAN"
+install -m 0644 "$SCRIPT_DIR/NOTICE" "$SCRIPT_DIR/THIRD_PARTY_NOTICES.md" "$DOC_DIR/"
 install -m 0644 "$SCRIPT_DIR/LICENSES/LicenseRef-XGC-NonCommercial-1.0.txt" "$DOC_DIR/LICENSES/"
-cp -a "$SCRIPT_DIR/THIRD_PARTY_NOTICES.md" "$DOC_DIR/THIRD_PARTY_NOTICES.md"
-if [[ -f "$SCRIPT_DIR/NOTICE" ]]; then
-  cp -a "$SCRIPT_DIR/NOTICE" "$DOC_DIR/NOTICE"
-fi
-if [[ -f "$SCRIPT_DIR/LICENSE" ]]; then
-  cat "$SCRIPT_DIR/LICENSE" >"$DOC_DIR/copyright"
-  printf '\n\nsrc/tello_sim/model/visual.py only\nCopyright 2027 XGroundControl contributors\n' >>"$DOC_DIR/copyright"
-  cat "$DOC_DIR/LICENSES/LicenseRef-XGC-NonCommercial-1.0.txt" >>"$DOC_DIR/copyright"
-  chmod 0644 "$DOC_DIR/copyright"
-else
-  printf "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nLicense: BSD-3-Clause\nSee THIRD_PARTY_NOTICES.md for full upstream attributions.\n" > "$DOC_DIR/copyright"
-fi
+install -m 0644 "$SCRIPT_DIR/THIRD_PARTY_LICENSES.txt" "$DOC_DIR/"
+# Minimal Ubuntu images can filter out all documentation except copyright.
+# Keep the complete notices in that file and fail if any input is missing.
+for entry in LICENSE NOTICE THIRD_PARTY_NOTICES.md LICENSES/LicenseRef-XGC-NonCommercial-1.0.txt THIRD_PARTY_LICENSES.txt; do
+  [[ -s "$SCRIPT_DIR/$entry" ]] || { echo "Missing attribution file $entry" >&2; exit 1; }
+done
+{
+  cat "$SCRIPT_DIR/LICENSE"
+  printf '\n'
+  cat "$DOC_DIR/NOTICE" "$DOC_DIR/THIRD_PARTY_NOTICES.md"
+  printf '\nLicense for the optional Tello visual selector and its tests\n'
+  cat "$DOC_DIR/LICENSES/LicenseRef-XGC-NonCommercial-1.0.txt"
+  printf '\n'
+  cat "$DOC_DIR/THIRD_PARTY_LICENSES.txt"
+} > "$DOC_DIR/copyright"
+chmod 0644 "$DOC_DIR/copyright"
 
 INST_KB="$(du -ks "$WORK/stage" | awk '{print $1}')"
 {

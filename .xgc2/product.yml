@@ -1,7 +1,7 @@
 schema: xgc2.product.v1
 id: xgc-swarm-sync-sim
 name: xgc swarm sync sim
-version: 1.0.0-3
+version: 1.0.0-4
 kind: ros1-apt
 summary: ROS Noetic package for sss_sim_env, px4_rotor_sim, fw_plane_sim, tello_sim, ugv_sim.
 groups:
@@ -42,7 +42,7 @@ release:
   ci_workflow: ci.yml
   repository: XGroundControl/xgc-swarm-sync-sim
   apt_versions:
-    focal: 1.0.0-3~focal
-    noble: 1.0.0-3~noble
+    focal: 1.0.0-4~focal
+    noble: 1.0.0-4~noble
   dependency_policy:
     xgc-ros-noetic: rebuild

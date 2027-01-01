@@ -20,13 +20,13 @@ done
 [[ "$ARCH" == "$(dpkg --print-architecture)" ]] || { echo 'A native builder is required.' >&2; exit 2; }
 case "$PRODUCT:$DISTRIBUTION:$ARCH" in
   xgc-swarm-sync-sim:focal:amd64|xgc-swarm-sync-sim:noble:amd64)
-    PACKAGE=ros-noetic-xgc-swarm-sync-sim; VERSION=1.0.0-3; DEB_ARCH=amd64 ;;
+    PACKAGE=ros-noetic-xgc-swarm-sync-sim; VERSION=1.0.0-4; DEB_ARCH=amd64 ;;
   *) echo 'This product, suite or architecture has no approved target.' >&2; exit 2 ;;
 esac
 
 case "$DISTRIBUTION" in
   focal) approved='ghcr.io/xgroundcontrol/xgc-images/xgc2-build-focal-full-noetic:1.0.13@sha256:67be7083927eca7a77cfbe63c9508d44b31b189f4f9782857a66254e885dd7ef' ;;
-  noble) approved='ghcr.io/xgroundcontrol/xgc-images/xgc-build-noble-simulation:1.0.0@sha256:21bc0954b0179d992d7a147158ed6fc74b8fe141975b21c8852309e78cc32a0e' ;;
+  noble) approved='ghcr.io/xgroundcontrol/xgc-images/xgc-build-noble-simulation:1.0.1@sha256:39281fb971265ed393bb0ce88c438fbcaacdd62c6dea6a7bda76dfbdd0443e82' ;;
   *) echo 'Unsupported suite.' >&2; exit 2 ;;
 esac
 [[ -n "$approved" && "$approved" =~ @sha256:[0-9a-f]{64}$ ]] || {
